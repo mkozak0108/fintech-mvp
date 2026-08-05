@@ -33,7 +33,11 @@ describe("card limits derived from the ledger", () => {
 
     // Captured for less than the hold: the daily consumption drops to the
     // captured amount, freeing headroom for the next authorization.
-    await clear({ processor_clearing_id: "limit_clr", authorization_id: "limit_d1", captured_cents: 30_000 });
+    await clear({
+      processor_clearing_id: "limit_clr",
+      authorization_id: "limit_d1",
+      captured_cents: 30_000,
+    });
 
     const second = await authorize({
       authorization_id: "limit_d2",

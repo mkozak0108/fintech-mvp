@@ -53,7 +53,13 @@ export async function postPair(dbx: DbLike, p: PairInput): Promise<void> {
   });
 }
 
-export function postFunding(dbx: DbLike, accountId: string, amountCents: number, memo?: string, at?: Date) {
+export function postFunding(
+  dbx: DbLike,
+  accountId: string,
+  amountCents: number,
+  memo?: string,
+  at?: Date,
+) {
   return postPair(dbx, {
     accountId,
     systemRef: SYSTEM.externalFunding,
@@ -66,7 +72,14 @@ export function postFunding(dbx: DbLike, accountId: string, amountCents: number,
 
 export function postHoldPlace(
   dbx: DbLike,
-  p: { accountId: string; cardId: string; holdId: string; amountCents: number; memo?: string; at?: Date },
+  p: {
+    accountId: string;
+    cardId: string;
+    holdId: string;
+    amountCents: number;
+    memo?: string;
+    at?: Date;
+  },
 ) {
   return postPair(dbx, {
     accountId: p.accountId,
@@ -84,7 +97,14 @@ export function postHoldPlace(
 // unique index makes this insert the single point where a hold resolves.
 export function postHoldRelease(
   dbx: DbLike,
-  p: { accountId: string; cardId: string; holdId: string; amountCents: number; reason: "captured" | "expired"; at?: Date },
+  p: {
+    accountId: string;
+    cardId: string;
+    holdId: string;
+    amountCents: number;
+    reason: "captured" | "expired";
+    at?: Date;
+  },
 ) {
   return postPair(dbx, {
     accountId: p.accountId,
@@ -100,7 +120,14 @@ export function postHoldRelease(
 
 export function postCapture(
   dbx: DbLike,
-  p: { accountId: string; cardId: string; holdId: string; amountCents: number; memo?: string; at?: Date },
+  p: {
+    accountId: string;
+    cardId: string;
+    holdId: string;
+    amountCents: number;
+    memo?: string;
+    at?: Date;
+  },
 ) {
   return postPair(dbx, {
     accountId: p.accountId,

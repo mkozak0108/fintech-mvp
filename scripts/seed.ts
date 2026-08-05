@@ -149,7 +149,12 @@ const [anna, ben, chiara] = await db
 await postFunding(db, account.id, 5_000_000, "Initial funding - SEPA transfer", daysAgo(9, 9, 12));
 
 // A hold that never cleared: placed 9 days ago, TTL ran out, swept 2 days ago.
-const taxi = await seedHold({ id: chiara.id, accountId: account.id }, 6_240, "FreeNow Berlin", daysAgo(9, 22, 41));
+const taxi = await seedHold(
+  { id: chiara.id, accountId: account.id },
+  6_240,
+  "FreeNow Berlin",
+  daysAgo(9, 22, 41),
+);
 await postHoldRelease(db, {
   accountId: account.id,
   cardId: chiara.id,
@@ -159,24 +164,51 @@ await postHoldRelease(db, {
   at: daysAgo(2, 3, 0),
 });
 
-const flight = await seedHold({ id: anna.id, accountId: account.id }, 124_000, "Lufthansa", daysAgo(5, 11, 3));
+const flight = await seedHold(
+  { id: anna.id, accountId: account.id },
+  124_000,
+  "Lufthansa",
+  daysAgo(5, 11, 3),
+);
 await seedCapture({ id: anna.id, accountId: account.id }, flight, 126_240, daysAgo(4, 8, 15)); // capture > hold: checked bag added at the gate
 
-const figma = await seedHold({ id: ben.id, accountId: account.id }, 8_999, "Figma", daysAgo(5, 14, 30));
+const figma = await seedHold(
+  { id: ben.id, accountId: account.id },
+  8_999,
+  "Figma",
+  daysAgo(5, 14, 30),
+);
 await seedCapture({ id: ben.id, accountId: account.id }, figma, 8_999, daysAgo(4, 14, 2));
 
-const aws = await seedHold({ id: ben.id, accountId: account.id }, 34_000, "AWS EMEA", daysAgo(3, 6, 5));
+const aws = await seedHold(
+  { id: ben.id, accountId: account.id },
+  34_000,
+  "AWS EMEA",
+  daysAgo(3, 6, 5),
+);
 await seedCapture({ id: ben.id, accountId: account.id }, aws, 34_000, daysAgo(2, 6, 18));
 
 await postFunding(db, account.id, 1_000_000, "Top-up - SEPA transfer", daysAgo(2, 9, 30));
 
-const dinner = await seedHold({ id: anna.id, accountId: account.id }, 5_720, "Ristorante Cibo", daysAgo(2, 20, 12));
+const dinner = await seedHold(
+  { id: anna.id, accountId: account.id },
+  5_720,
+  "Ristorante Cibo",
+  daysAgo(2, 20, 12),
+);
 await seedCapture({ id: anna.id, accountId: account.id }, dinner, 5_110, daysAgo(1, 12, 40)); // capture < hold: tip estimate not used
 
 // Active holds so available differs from current on first load.
 await seedHold({ id: ben.id, accountId: account.id }, 42_000, "Dell Business", daysAgo(0, 9, 5));
-await seedHold({ id: ben.id, accountId: account.id }, 199_900, "Apple Store Berlin", daysAgo(0, 11, 47));
+await seedHold(
+  { id: ben.id, accountId: account.id },
+  199_900,
+  "Apple Store Berlin",
+  daysAgo(0, 11, 47),
+);
 
-const sum = await db.execute(sql`select coalesce(sum(amount_cents), 0) as total from ledger_entries`);
+const sum = await db.execute(
+  sql`select coalesce(sum(amount_cents), 0) as total from ledger_entries`,
+);
 console.log("seeded. ledger sum (must be 0):", (sum.rows[0] as { total: string }).total);
 await pool.end();

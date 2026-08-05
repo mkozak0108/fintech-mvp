@@ -1,7 +1,14 @@
 import { asc, eq, sql } from "drizzle-orm";
 import { accounts, cards, holds, ledgerEntries, webhookLog } from "@/db/schema";
 import { db } from "./db";
-import { accountRef, balances, cardSpendSince, startOfMonth, startOfToday, type Balances } from "./ledger";
+import {
+  accountRef,
+  balances,
+  cardSpendSince,
+  startOfMonth,
+  startOfToday,
+  type Balances,
+} from "./ledger";
 
 export async function getAccount() {
   const [account] = await db.select().from(accounts).orderBy(asc(accounts.createdAt)).limit(1);
@@ -129,7 +136,9 @@ export async function getLedgerEvents(accountId: string): Promise<LedgerEvent[]>
     const delta = entryType === "funding" || entryType === "capture" ? amount : -amount;
     available += delta;
 
-    const cardLabel = raw.cardholder ? `${raw.cardholder as string} ··${raw.last4 as string}` : null;
+    const cardLabel = raw.cardholder
+      ? `${raw.cardholder as string} ··${raw.last4 as string}`
+      : null;
     const merchant = (raw.hold_merchant as string | null) ?? (raw.memo as string | null);
 
     if (entryType === "hold_release" && raw.memo === "captured") {
@@ -145,7 +154,8 @@ export async function getLedgerEvents(accountId: string): Promise<LedgerEvent[]>
     else {
       kind = "hold_place";
       const resolution = raw.hold_resolution as string | null;
-      holdStatus = resolution === null ? "active" : resolution === "captured" ? "captured" : "expired";
+      holdStatus =
+        resolution === null ? "active" : resolution === "captured" ? "captured" : "expired";
     }
 
     const carried = kind === "capture" ? pendingReleaseDelta : 0;
@@ -200,7 +210,7 @@ export async function getRawLedger(): Promise<{ entries: RawEntry[]; totalCents:
       pairKey: r.counterpartyEntryId ?? r.id,
     };
   });
-  entries.sort((a, b) => (a.pairKey - b.pairKey) || (a.id - b.id));
+  entries.sort((a, b) => a.pairKey - b.pairKey || a.id - b.id);
   return { entries, totalCents: total };
 }
 

@@ -103,7 +103,7 @@ routes to a dedicated instance) and keep the UI on Next.
 - Timestamped HMAC signatures (reject stale/replayed webhooks at the edge) and
   secret rotation; the current scheme verifies the raw body only.
 - A scheduled expiry sweep (pg_cron or a worker loop with `FOR UPDATE SKIP
-  LOCKED`) instead of a button.
+LOCKED`) instead of a button.
 - Ledger partitioning or periodic balance snapshots once `SUM` over an
   account's history stops being cheap; the append-only design makes snapshots
   trivially verifiable.

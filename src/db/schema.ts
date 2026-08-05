@@ -29,7 +29,9 @@ export const cards = pgTable("cards", {
   perTxLimitCents: bigint("per_tx_limit_cents", { mode: "number" }).notNull(),
   dailyLimitCents: bigint("daily_limit_cents", { mode: "number" }).notNull(),
   monthlyLimitCents: bigint("monthly_limit_cents", { mode: "number" }).notNull(),
-  status: text("status", { enum: ["active", "frozen"] }).notNull().default("active"),
+  status: text("status", { enum: ["active", "frozen"] })
+    .notNull()
+    .default("active"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 

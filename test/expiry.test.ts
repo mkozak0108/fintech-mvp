@@ -4,7 +4,14 @@ import { clear } from "../src/lib/clearing";
 import { db } from "../src/lib/db";
 import { sweepExpiredHolds } from "../src/lib/expiry";
 import { balances } from "../src/lib/ledger";
-import { countRows, createAccount, createCard, expireHoldNow, ledgerTotal, resetDb } from "./helpers";
+import {
+  countRows,
+  createAccount,
+  createCard,
+  expireHoldNow,
+  ledgerTotal,
+  resetDb,
+} from "./helpers";
 
 async function placeHold(cardId: string, authId: string, amountCents: number) {
   const result = await authorize({

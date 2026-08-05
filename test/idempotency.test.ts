@@ -11,7 +11,12 @@ describe("idempotency", () => {
   it("same authorization_id twice: one hold, byte-identical responses", async () => {
     const accountId = await createAccount(1_000_000);
     const cardId = await createCard(accountId);
-    const input = { authorization_id: "dup_1", card_id: cardId, amount_cents: 40_000, merchant: "Coffee" };
+    const input = {
+      authorization_id: "dup_1",
+      card_id: cardId,
+      amount_cents: 40_000,
+      merchant: "Coffee",
+    };
 
     const first = await authorize(input);
     const second = await authorize(input);
@@ -24,7 +29,12 @@ describe("idempotency", () => {
   it("same authorization_id concurrently: one hold, identical responses", async () => {
     const accountId = await createAccount(1_000_000);
     const cardId = await createCard(accountId);
-    const input = { authorization_id: "dup_2", card_id: cardId, amount_cents: 40_000, merchant: "Coffee" };
+    const input = {
+      authorization_id: "dup_2",
+      card_id: cardId,
+      amount_cents: 40_000,
+      merchant: "Coffee",
+    };
 
     const [a, b] = await Promise.all([authorize(input), authorize({ ...input })]);
 
@@ -46,7 +56,11 @@ describe("idempotency", () => {
     });
     expect(JSON.parse(auth.body).approved).toBe(true);
 
-    const input = { processor_clearing_id: "clr_dup", authorization_id: "auth_c", captured_cents: 40_000 };
+    const input = {
+      processor_clearing_id: "clr_dup",
+      authorization_id: "auth_c",
+      captured_cents: 40_000,
+    };
     const first = await clear(input);
     const second = await clear(input);
 

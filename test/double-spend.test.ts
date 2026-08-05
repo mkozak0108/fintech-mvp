@@ -12,8 +12,18 @@ describe("overdraft prevention under concurrency", () => {
     const cardId = await createCard(accountId);
 
     const results = await Promise.all([
-      authorize({ authorization_id: "race_a", card_id: cardId, amount_cents: 3_000_000, merchant: "M1" }),
-      authorize({ authorization_id: "race_b", card_id: cardId, amount_cents: 3_000_000, merchant: "M2" }),
+      authorize({
+        authorization_id: "race_a",
+        card_id: cardId,
+        amount_cents: 3_000_000,
+        merchant: "M1",
+      }),
+      authorize({
+        authorization_id: "race_b",
+        card_id: cardId,
+        amount_cents: 3_000_000,
+        merchant: "M2",
+      }),
     ]);
 
     const bodies = results.map((r) => JSON.parse(r.body));

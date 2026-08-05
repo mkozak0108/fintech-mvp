@@ -42,7 +42,9 @@ export async function createCard(
 }
 
 export async function ledgerTotal(): Promise<number> {
-  const res = await db.execute(sql`select coalesce(sum(amount_cents), 0) as total from ledger_entries`);
+  const res = await db.execute(
+    sql`select coalesce(sum(amount_cents), 0) as total from ledger_entries`,
+  );
   return Number((res.rows[0] as { total: string }).total);
 }
 
@@ -58,5 +60,7 @@ export async function countRows(where: { entryType?: string; holdId?: string }):
 }
 
 export function expireHoldNow(holdId: string) {
-  return db.execute(sql`update holds set expires_at = now() - interval '1 minute' where id = ${holdId}`);
+  return db.execute(
+    sql`update holds set expires_at = now() - interval '1 minute' where id = ${holdId}`,
+  );
 }
