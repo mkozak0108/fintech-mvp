@@ -1,0 +1,47 @@
+.toggle {
+  display: inline-flex;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 16px;
+
+  a {
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    background: var(--surface);
+
+    &.on {
+      background: var(--text);
+      color: var(--surface);
+      font-weight: 550;
+    }
+  }
+}
+
+// Raw double-entry view: alternate shading per debit/credit pair.
+.pairA {
+  background: transparent;
+}
+
+.pairB {
+  background: #fafaf7;
+}
+
+.sysref {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+}
+
+.acctref {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.uuid {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--faint);
+}

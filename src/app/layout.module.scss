@@ -1,0 +1,48 @@
+.shell {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+
+.topbar {
+  display: flex;
+  align-items: baseline;
+  gap: 28px;
+  padding: 20px 0 16px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 28px;
+
+  nav {
+    display: flex;
+    gap: 18px;
+    font-size: 0.9rem;
+
+    a {
+      color: var(--muted);
+      padding-bottom: 2px;
+
+      &.on {
+        color: var(--text);
+        font-weight: 550;
+        border-bottom: 2px solid var(--text);
+      }
+    }
+  }
+}
+
+.brand {
+  font-weight: 650;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+
+  span {
+    color: var(--faint);
+    font-weight: 450;
+  }
+}
+
+.who {
+  margin-left: auto;
+  font-size: 0.85rem;
+  color: var(--muted);
+}

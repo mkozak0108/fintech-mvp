@@ -1,12 +1,7 @@
 import { notFound } from "next/navigation";
 import { getAccount, getActiveHolds, getCardsWithSpend } from "@/lib/queries";
-import {
-  AuthorizationPanel,
-  ClearingPanel,
-  FundingPanel,
-  ReplayPanel,
-  SweepPanel,
-} from "./panels";
+import styles from "./debug.module.scss";
+import { AuthorizationPanel, ClearingPanel, FundingPanel, ReplayPanel, SweepPanel } from "./panels";
 
 export const dynamic = "force-dynamic";
 
@@ -27,7 +22,7 @@ export default async function DebugPage() {
         Fire signed webhooks at this app&apos;s own API. The HMAC secret stays on the server; the
         browser only ever posts form fields.
       </p>
-      <div className="debuggrid">
+      <div className={styles.grid}>
         <AuthorizationPanel cards={cards} />
         <ClearingPanel holds={holds} />
         <ReplayPanel />

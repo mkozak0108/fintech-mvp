@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { formatCents } from "@/lib/money";
 import { getAccount, getLedgerEvents, getRawLedger, type LedgerEvent } from "@/lib/queries";
+import styles from "./transactions.module.scss";
 
 export const dynamic = "force-dynamic";
 
@@ -19,7 +20,12 @@ function EventChip({ e }: { e: LedgerEvent }) {
 }
 
 function fmtWhen(d: Date): string {
-  return d.toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+  return d.toLocaleString("en-GB", {
+    day: "2-digit",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 }
 
 async function ActivityView({ accountId }: { accountId: string }) {
@@ -40,17 +46,25 @@ async function ActivityView({ accountId }: { accountId: string }) {
         <tbody>
           {events.map((e) => (
             <tr key={e.id}>
-              <td className="dimtext" style={{ whiteSpace: "nowrap" }}>{fmtWhen(e.at)}</td>
+              <td className="dimtext" style={{ whiteSpace: "nowrap" }}>
+                {fmtWhen(e.at)}
+              </td>
               <td>
                 {kindLabel[e.kind]}
                 {e.merchant ? <span className="dimtext"> · {e.merchant}</span> : null}
-                {e.kind === "capture" && e.holdAmountCents !== null && e.holdAmountCents !== e.amountCents ? (
+                {e.kind === "capture" &&
+                e.holdAmountCents !== null &&
+                e.holdAmountCents !== e.amountCents ? (
                   <div className="fainttext">hold was {formatCents(e.holdAmountCents)}</div>
                 ) : null}
               </td>
               <td className="dimtext">{e.cardLabel ?? "—"}</td>
-              <td><EventChip e={e} /></td>
-              <td className={`num ${e.kind === "funding" || e.kind === "hold_expired" ? "pos" : "neg"}`}>
+              <td>
+                <EventChip e={e} />
+              </td>
+              <td
+                className={`num ${e.kind === "funding" || e.kind === "hold_expired" ? "pos" : "neg"}`}
+              >
                 {e.kind === "funding" || e.kind === "hold_expired" ? "+" : "−"}
                 {formatCents(e.amountCents)}
               </td>
@@ -88,17 +102,19 @@ async function RawView() {
               lastPair = r.pairKey;
             }
             return (
-              <tr key={r.id} className={shade ? "pair-b" : "pair-a"}>
+              <tr key={r.id} className={shade ? styles.pairB : styles.pairA}>
                 <td className="dimtext">{r.id}</td>
                 <td>
-                  <span className={r.accountRef.startsWith("SYSTEM:") ? "sysref" : "acctref"}>
+                  <span
+                    className={r.accountRef.startsWith("SYSTEM:") ? styles.sysref : styles.acctref}
+                  >
                     {r.accountRef.startsWith("ACCOUNT:") ? "ACCOUNT" : r.accountRef}
                   </span>
                 </td>
                 <td className="dimtext">{r.entryType}</td>
                 <td className="num">{r.amountCents > 0 ? formatCents(r.amountCents) : ""}</td>
                 <td className="num">{r.amountCents < 0 ? formatCents(-r.amountCents) : ""}</td>
-                <td className="uuid">{r.holdId ? r.holdId.slice(0, 8) : ""}</td>
+                <td className={styles.uuid}>{r.holdId ? r.holdId.slice(0, 8) : ""}</td>
                 <td className="fainttext">{r.memo ?? ""}</td>
               </tr>
             );
@@ -107,7 +123,9 @@ async function RawView() {
         <tfoot>
           <tr>
             <td colSpan={3}>Σ over every row</td>
-            <td className="num" colSpan={2}>{formatCents(totalCents)}</td>
+            <td className="num" colSpan={2}>
+              {formatCents(totalCents)}
+            </td>
             <td colSpan={2}>always zero, by construction</td>
           </tr>
         </tfoot>
@@ -134,11 +152,11 @@ export default async function Transactions({
           ? "The actual ledger rows: every event is a debit/credit pair against a system account."
           : "The ledger as humans read it - one row per economic event, newest first."}
       </p>
-      <div className="toggle">
-        <Link href="/transactions" className={raw ? undefined : "on"}>
+      <div className={styles.toggle}>
+        <Link href="/transactions" className={raw ? undefined : styles.on}>
           Activity
         </Link>
-        <Link href="/transactions?view=raw" className={raw ? "on" : undefined}>
+        <Link href="/transactions?view=raw" className={raw ? styles.on : undefined}>
           Raw double-entry
         </Link>
       </div>
