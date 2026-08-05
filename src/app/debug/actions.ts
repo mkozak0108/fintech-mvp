@@ -10,6 +10,7 @@ import { fund } from "@/lib/funding";
 import { signBody } from "@/lib/hmac";
 import { parseEuroInput } from "@/lib/money";
 import { getAccount, getLastWebhook } from "@/lib/queries";
+import { ROUTES } from "@/lib/routes";
 
 export interface Exchange {
   title: string;
@@ -31,9 +32,7 @@ function pretty(json: string): string {
 }
 
 function refreshAll() {
-  revalidatePath("/");
-  revalidatePath("/transactions");
-  revalidatePath("/debug");
+  for (const route of ROUTES) revalidatePath(route.href);
 }
 
 // The webhook secret never reaches the browser: the panel posts a plain form,
@@ -155,7 +154,12 @@ export async function fireFunding(_prev: Exchange | null, formData: FormData): P
   assertDev();
   const account = await getAccount();
   if (!account) {
-    return { title: "funding", request: null, response: { status: 0, body: "" }, error: "No account" };
+    return {
+      title: "funding",
+      request: null,
+      response: { status: 0, body: "" },
+      error: "No account",
+    };
   }
   const amountCents = parseEuroInput(String(formData.get("amount") ?? ""));
   if (amountCents === null) {
